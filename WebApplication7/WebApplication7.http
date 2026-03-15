@@ -1,0 +1,222 @@
+### Multi-Tenant SaaS API - Manual Testing Guide
+### IMPORTANT: Update these variables after each request!
+###
+### Step 1: Run System Admin Login and copy the token to @SystemAdminToken
+### Step 2: Run Create Tenant and copy the tenantId to @TenantId
+### Step 3: Run Tenant Admin Login and copy the token to @TenantAdminToken
+### Step 4: Execute other requests as needed
+###
+
+@WebApplication7_HostAddress = https://localhost:7252
+@SystemAdminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJzeXN0ZW1hZG1pbkB0ZXN0LmNvbSIsImp0aSI6IjBiNGJlNTg1LWVhYmEtNDEwNS1iODJjLWYzYTM1Zjk5OTljMSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlN5c3RlbUFkbWluIiwiZXhwIjoxNzczNTQwMDAwLCJpc3MiOiJNdWx0aVRlbmFudFNhYVMiLCJhdWQiOiJNdWx0aVRlbmFudFNhYVNVc2VycyJ9.zfMJmV4XKn90xGypmCcVh1SjQW16EvkEjIphFDCywkM
+@TenantId = 1
+@TenantAdminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBkZW1vY29tcGFueS5jb20iLCJqdGkiOiJiMDAyYWUyMC1hYzY1LTQyMjYtYjQ1ZS0wNDJjN2I4Y2RlNTMiLCJ0ZW5hbnRJZCI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJUZW5hbnRBZG1pbiIsImV4cCI6MTc3MzU0MDEzNiwiaXNzIjoiTXVsdGlUZW5hbnRTYWFTIiwiYXVkIjoiTXVsdGlUZW5hbnRTYWFTVXNlcnMifQ.1LSiqtF2luftvQNBdzN41gM9uXErz9Aph-1g0zXSLhE
+### =========================================
+### STEP 1: System Admin Login
+### Copy the "token" from the response and paste it in @SystemAdminToken above
+### =========================================
+# @name systemAdminLogin
+POST {{WebApplication7_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "systemadmin@test.com",
+  "password": "Admin@123",
+  "tenantId": null
+}
+
+###
+
+### =========================================
+### STEP 2: Create Tenant (System Admin Only)
+### Copy the "tenantId" from the response and paste it in @TenantId above
+### =========================================
+# @name createTenant
+POST {{WebApplication7_HostAddress}}/api/tenant
+Content-Type: application/json
+Authorization: Bearer {{SystemAdminToken}}
+
+{
+  "tenantName": "Demo Company Inc",
+  "adminEmail": "admin@democompany.com",
+  "adminPassword": "Demo@123",
+  "adminFirstName": "Demo",
+  "adminLastName": "Admin"
+}
+
+###
+
+### Get All Tenants (System Admin Only)
+GET {{WebApplication7_HostAddress}}/api/tenant
+Authorization: Bearer {{SystemAdminToken}}
+
+###
+
+### Get Tenant By ID (System Admin Only)
+GET {{WebApplication7_HostAddress}}/api/tenant/{{TenantId}}
+Authorization: Bearer {{SystemAdminToken}}
+
+###
+
+### =========================================
+### STEP 3: Tenant Admin Login
+### Copy the "token" from the response and paste it in @TenantAdminToken above
+### =========================================
+# @name tenantAdminLogin
+POST {{WebApplication7_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@democompany.com",
+  "password": "Demo@123",
+  "tenantId": {{TenantId}}
+}
+
+###
+
+### Create User (Tenant Admin Only)
+POST {{WebApplication7_HostAddress}}/api/user
+Content-Type: application/json
+Authorization: Bearer {{TenantAdminToken}}
+
+{
+  "email": "editor@democompany.com",
+  "password": "Editor@123",
+  "firstName": "John",
+  "lastName": "Editor",
+  "roles": ["TenantEditor"]
+}
+
+###
+
+### Create Another User (Tenant Admin Only)
+POST {{WebApplication7_HostAddress}}/api/user
+Content-Type: application/json
+Authorization: Bearer {{TenantAdminToken}}
+
+{
+  "email": "viewer@democompany.com",
+  "password": "Viewer@123",
+  "firstName": "Jane",
+  "lastName": "Viewer",
+  "roles": ["TenantViewer"]
+}
+
+###
+
+### Get All Users in Tenant
+GET {{WebApplication7_HostAddress}}/api/user
+Authorization: Bearer {{TenantAdminToken}}
+
+###
+
+### Get User By ID
+GET {{WebApplication7_HostAddress}}/api/user/1
+Authorization: Bearer {{TenantAdminToken}}
+
+###
+
+### Create Todo (Admin or Editor)
+POST {{WebApplication7_HostAddress}}/api/todo
+Content-Type: application/json
+Authorization: Bearer {{TenantAdminToken}}
+
+{
+  "title": "Complete project documentation",
+  "description": "Write comprehensive documentation for the multi-tenant system",
+  "dueDate": "2026-12-31T23:59:59Z",
+  "assignedToUserIds": [1, 2]
+}
+
+###
+
+### Create Another Todo
+POST {{WebApplication7_HostAddress}}/api/todo
+Content-Type: application/json
+Authorization: Bearer {{TenantAdminToken}}
+
+{
+  "title": "Review code changes",
+  "description": "Review and approve pending pull requests",
+  "dueDate": "2026-03-20T17:00:00Z",
+  "assignedToUserIds": [2]
+}
+
+###
+
+### Get All Todos
+GET {{WebApplication7_HostAddress}}/api/todo
+Authorization: Bearer {{TenantAdminToken}}
+
+###
+
+### Get Todo By ID
+GET {{WebApplication7_HostAddress}}/api/todo/1
+Authorization: Bearer {{TenantAdminToken}}
+
+###
+
+### Get My Assigned Todos
+GET {{WebApplication7_HostAddress}}/api/todo/my-todos
+Authorization: Bearer {{TenantAdminToken}}
+
+###
+
+### Update Todo (Admin or Editor)
+PUT {{WebApplication7_HostAddress}}/api/todo/1
+Content-Type: application/json
+Authorization: Bearer {{TenantAdminToken}}
+
+{
+  "title": "Complete project documentation - UPDATED",
+  "description": "Write comprehensive documentation including API specs",
+  "isCompleted": true,
+  "assignedToUserIds": [1]
+}
+
+###
+
+### Delete Todo (Admin or Editor)
+DELETE {{WebApplication7_HostAddress}}/api/todo/1
+Authorization: Bearer {{TenantAdminToken}}
+
+###
+
+# =====================================
+# Additional Test Scenarios
+# =====================================
+
+### Test - Create Tenant with Duplicate Name (Should Fail)
+POST {{WebApplication7_HostAddress}}/api/tenant
+Content-Type: application/json
+Authorization: Bearer {{SystemAdminToken}}
+
+{
+  "tenantName": "Demo Company Inc",
+  "adminEmail": "admin2@democompany.com",
+  "adminPassword": "Demo@123",
+  "adminFirstName": "Another",
+  "adminLastName": "Admin"
+}
+
+###
+
+### Test - Create User as Non-Admin (Should Fail)
+POST {{WebApplication7_HostAddress}}/api/user
+Content-Type: application/json
+Authorization: Bearer {{TenantAdminToken}}
+
+{
+  "email": "unauthorized@democompany.com",
+  "password": "Test@123",
+  "firstName": "Unauthorized",
+  "lastName": "User",
+  "roles": ["TenantEditor"]
+}
+
+###
+
+### Test - Access Without Token (Should Fail)
+GET {{WebApplication7_HostAddress}}/api/tenant
+
+###
