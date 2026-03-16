@@ -2,12 +2,12 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using WebApplication7.Authorization;
-using WebApplication7.Data;
-using WebApplication7.Middleware;
-using WebApplication7.Services;
+using Appointments.Authorization;
+using Appointments.Data;
+using Appointments.Middleware;
+using Appointments.Services;
 
-namespace WebApplication7
+namespace Appointments
 {
 	public partial class Program
 	{

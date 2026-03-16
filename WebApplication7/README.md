@@ -65,7 +65,7 @@ Each tenant has their own database containing:
 ### Project Structure
 
 ```
-WebApplication7/
+Appointments/
 ├── Controllers/
 │   ├── AuthController.cs       # Authentication endpoints
 │   ├── TenantController.cs     # Tenant management (SystemAdmin)
@@ -93,7 +93,7 @@ WebApplication7/
 │   └── TenantAuthorizationHandler.cs  # Custom authorization
 └── Program.cs                 # Application startup
 
-WebApplication7.Tests/
+Appointments.Tests/
 ├── CustomWebApplicationFactory.cs  # Test infrastructure
 ├── TenantIntegrationTests.cs      # Tenant CRUD tests
 ├── UserManagementTests.cs         # User CRUD tests
@@ -117,7 +117,7 @@ dotnet restore
 
 3. Run the application:
 ```bash
-dotnet run --project WebApplication7
+dotnet run --project Appointments
 ```
 
 The API will be available at `https://localhost:7050`
@@ -260,7 +260,7 @@ Authorization: Bearer {token}
 
 ### Run All Tests
 ```bash
-dotnet test WebApplication7.Tests
+dotnet test Appointments.Tests
 ```
 
 ### Run Specific Test Categories
@@ -278,7 +278,7 @@ dotnet test --filter "Category=Todo"
 dotnet test --filter "Category=Auth"
 ```
 
-See [Test README](WebApplication7.Tests/README.md) for detailed test documentation.
+See [Test README](Appointments.Tests/README.md) for detailed test documentation.
 
 ## Configuration
 

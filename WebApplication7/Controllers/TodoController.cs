@@ -2,12 +2,12 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
-using WebApplication7.DTOs;
-using WebApplication7.Middleware;
-using WebApplication7.Models;
-using WebApplication7.Services;
+using Appointments.DTOs;
+using Appointments.Middleware;
+using Appointments.Models;
+using Appointments.Services;
 
-namespace WebApplication7.Controllers;
+namespace Appointments.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

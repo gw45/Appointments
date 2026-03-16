@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using WebApplication7.Models;
+using Appointments.Models;
 
-namespace WebApplication7.Data;
+namespace Appointments.Data;
 
 /// <summary>
 /// Tenant-specific database context - each tenant has their own database

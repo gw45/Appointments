@@ -81,44 +81,44 @@ Each test class creates its own tenant with the following pattern:
 
 ### Run all tests
 ```bash
-dotnet test WebApplication7.Tests
+dotnet test Appointments.Tests
 ```
 
 ### Run tests by category
 ```bash
 # Run only Tenant tests
-dotnet test WebApplication7.Tests --filter "Category=Tenant"
+dotnet test Appointments.Tests --filter "Category=Tenant"
 
 # Run only User tests
-dotnet test WebApplication7.Tests --filter "Category=User"
+dotnet test Appointments.Tests --filter "Category=User"
 
 # Run only Todo tests
-dotnet test WebApplication7.Tests --filter "Category=Todo"
+dotnet test Appointments.Tests --filter "Category=Todo"
 
 # Run only Auth tests
-dotnet test WebApplication7.Tests --filter "Category=Auth"
+dotnet test Appointments.Tests --filter "Category=Auth"
 ```
 
 ### Run tests by operation
 ```bash
 # Run only Create operations
-dotnet test WebApplication7.Tests --filter "Operation=Create"
+dotnet test Appointments.Tests --filter "Operation=Create"
 
 # Run only Read operations
-dotnet test WebApplication7.Tests --filter "Operation=Read"
+dotnet test Appointments.Tests --filter "Operation=Read"
 
 # Run only Update operations
-dotnet test WebApplication7.Tests --filter "Operation=Update"
+dotnet test Appointments.Tests --filter "Operation=Update"
 
 # Run only Delete operations
-dotnet test WebApplication7.Tests --filter "Operation=Delete"
+dotnet test Appointments.Tests --filter "Operation=Delete"
 ```
 
 ### Run specific test class
 ```bash
-dotnet test WebApplication7.Tests --filter "FullyQualifiedName~TenantIntegrationTests"
-dotnet test WebApplication7.Tests --filter "FullyQualifiedName~UserManagementTests"
-dotnet test WebApplication7.Tests --filter "FullyQualifiedName~TodoManagementTests"
+dotnet test Appointments.Tests --filter "FullyQualifiedName~TenantIntegrationTests"
+dotnet test Appointments.Tests --filter "FullyQualifiedName~UserManagementTests"
+dotnet test Appointments.Tests --filter "FullyQualifiedName~TodoManagementTests"
 ```
 
 ## Test Flow Example

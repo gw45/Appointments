@@ -3,7 +3,7 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.IdentityModel.Tokens;
 
-namespace WebApplication7.Services;
+namespace Appointments.Services;
 
 public interface IJwtService
 {

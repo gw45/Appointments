@@ -7,7 +7,7 @@
 ### Step 4: Execute other requests as needed
 ###
 
-@WebApplication7_HostAddress = https://localhost:7252
+@Appointments_HostAddress = https://localhost:7252
 @SystemAdminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJzeXN0ZW1hZG1pbkB0ZXN0LmNvbSIsImp0aSI6IjBiNGJlNTg1LWVhYmEtNDEwNS1iODJjLWYzYTM1Zjk5OTljMSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlN5c3RlbUFkbWluIiwiZXhwIjoxNzczNTQwMDAwLCJpc3MiOiJNdWx0aVRlbmFudFNhYVMiLCJhdWQiOiJNdWx0aVRlbmFudFNhYVNVc2VycyJ9.zfMJmV4XKn90xGypmCcVh1SjQW16EvkEjIphFDCywkM
 @TenantId = 1
 @TenantAdminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBkZW1vY29tcGFueS5jb20iLCJqdGkiOiJiMDAyYWUyMC1hYzY1LTQyMjYtYjQ1ZS0wNDJjN2I4Y2RlNTMiLCJ0ZW5hbnRJZCI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJUZW5hbnRBZG1pbiIsImV4cCI6MTc3MzU0MDEzNiwiaXNzIjoiTXVsdGlUZW5hbnRTYWFTIiwiYXVkIjoiTXVsdGlUZW5hbnRTYWFTVXNlcnMifQ.1LSiqtF2luftvQNBdzN41gM9uXErz9Aph-1g0zXSLhE
@@ -16,7 +16,7 @@
 ### Copy the "token" from the response and paste it in @SystemAdminToken above
 ### =========================================
 # @name systemAdminLogin
-POST {{WebApplication7_HostAddress}}/api/auth/login
+POST {{Appointments_HostAddress}}/api/auth/login
 Content-Type: application/json
 
 {
@@ -32,7 +32,7 @@ Content-Type: application/json
 ### Copy the "tenantId" from the response and paste it in @TenantId above
 ### =========================================
 # @name createTenant
-POST {{WebApplication7_HostAddress}}/api/tenant
+POST {{Appointments_HostAddress}}/api/tenant
 Content-Type: application/json
 Authorization: Bearer {{SystemAdminToken}}
 
@@ -47,13 +47,13 @@ Authorization: Bearer {{SystemAdminToken}}
 ###
 
 ### Get All Tenants (System Admin Only)
-GET {{WebApplication7_HostAddress}}/api/tenant
+GET {{Appointments_HostAddress}}/api/tenant
 Authorization: Bearer {{SystemAdminToken}}
 
 ###
 
 ### Get Tenant By ID (System Admin Only)
-GET {{WebApplication7_HostAddress}}/api/tenant/{{TenantId}}
+GET {{Appointments_HostAddress}}/api/tenant/{{TenantId}}
 Authorization: Bearer {{SystemAdminToken}}
 
 ###
@@ -63,7 +63,7 @@ Authorization: Bearer {{SystemAdminToken}}
 ### Copy the "token" from the response and paste it in @TenantAdminToken above
 ### =========================================
 # @name tenantAdminLogin
-POST {{WebApplication7_HostAddress}}/api/auth/login
+POST {{Appointments_HostAddress}}/api/auth/login
 Content-Type: application/json
 
 {
@@ -75,7 +75,7 @@ Content-Type: application/json
 ###
 
 ### Create User (Tenant Admin Only)
-POST {{WebApplication7_HostAddress}}/api/user
+POST {{Appointments_HostAddress}}/api/user
 Content-Type: application/json
 Authorization: Bearer {{TenantAdminToken}}
 
@@ -90,7 +90,7 @@ Authorization: Bearer {{TenantAdminToken}}
 ###
 
 ### Create Another User (Tenant Admin Only)
-POST {{WebApplication7_HostAddress}}/api/user
+POST {{Appointments_HostAddress}}/api/user
 Content-Type: application/json
 Authorization: Bearer {{TenantAdminToken}}
 
@@ -105,19 +105,19 @@ Authorization: Bearer {{TenantAdminToken}}
 ###
 
 ### Get All Users in Tenant
-GET {{WebApplication7_HostAddress}}/api/user
+GET {{Appointments_HostAddress}}/api/user
 Authorization: Bearer {{TenantAdminToken}}
 
 ###
 
 ### Get User By ID
-GET {{WebApplication7_HostAddress}}/api/user/1
+GET {{Appointments_HostAddress}}/api/user/1
 Authorization: Bearer {{TenantAdminToken}}
 
 ###
 
 ### Create Todo (Admin or Editor)
-POST {{WebApplication7_HostAddress}}/api/todo
+POST {{Appointments_HostAddress}}/api/todo
 Content-Type: application/json
 Authorization: Bearer {{TenantAdminToken}}
 
@@ -131,7 +131,7 @@ Authorization: Bearer {{TenantAdminToken}}
 ###
 
 ### Create Another Todo
-POST {{WebApplication7_HostAddress}}/api/todo
+POST {{Appointments_HostAddress}}/api/todo
 Content-Type: application/json
 Authorization: Bearer {{TenantAdminToken}}
 
@@ -145,25 +145,25 @@ Authorization: Bearer {{TenantAdminToken}}
 ###
 
 ### Get All Todos
-GET {{WebApplication7_HostAddress}}/api/todo
+GET {{Appointments_HostAddress}}/api/todo
 Authorization: Bearer {{TenantAdminToken}}
 
 ###
 
 ### Get Todo By ID
-GET {{WebApplication7_HostAddress}}/api/todo/1
+GET {{Appointments_HostAddress}}/api/todo/1
 Authorization: Bearer {{TenantAdminToken}}
 
 ###
 
 ### Get My Assigned Todos
-GET {{WebApplication7_HostAddress}}/api/todo/my-todos
+GET {{Appointments_HostAddress}}/api/todo/my-todos
 Authorization: Bearer {{TenantAdminToken}}
 
 ###
 
 ### Update Todo (Admin or Editor)
-PUT {{WebApplication7_HostAddress}}/api/todo/1
+PUT {{Appointments_HostAddress}}/api/todo/1
 Content-Type: application/json
 Authorization: Bearer {{TenantAdminToken}}
 
@@ -177,7 +177,7 @@ Authorization: Bearer {{TenantAdminToken}}
 ###
 
 ### Delete Todo (Admin or Editor)
-DELETE {{WebApplication7_HostAddress}}/api/todo/1
+DELETE {{Appointments_HostAddress}}/api/todo/1
 Authorization: Bearer {{TenantAdminToken}}
 
 ###
@@ -187,7 +187,7 @@ Authorization: Bearer {{TenantAdminToken}}
 # =====================================
 
 ### Test - Create Tenant with Duplicate Name (Should Fail)
-POST {{WebApplication7_HostAddress}}/api/tenant
+POST {{Appointments_HostAddress}}/api/tenant
 Content-Type: application/json
 Authorization: Bearer {{SystemAdminToken}}
 
@@ -202,7 +202,7 @@ Authorization: Bearer {{SystemAdminToken}}
 ###
 
 ### Test - Create User as Non-Admin (Should Fail)
-POST {{WebApplication7_HostAddress}}/api/user
+POST {{Appointments_HostAddress}}/api/user
 Content-Type: application/json
 Authorization: Bearer {{TenantAdminToken}}
 
@@ -217,6 +217,6 @@ Authorization: Bearer {{TenantAdminToken}}
 ###
 
 ### Test - Access Without Token (Should Fail)
-GET {{WebApplication7_HostAddress}}/api/tenant
+GET {{Appointments_HostAddress}}/api/tenant
 
 ###

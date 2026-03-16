@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 
-namespace WebApplication7.Authorization;
+namespace Appointments.Authorization;
 
 public class TenantAuthorizationRequirement : IAuthorizationRequirement
 {

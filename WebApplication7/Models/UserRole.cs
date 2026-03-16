@@ -1,4 +1,4 @@
-namespace WebApplication7.Models;
+namespace Appointments.Models;
 
 public class UserRole
 {

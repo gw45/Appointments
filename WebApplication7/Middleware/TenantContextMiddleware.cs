@@ -1,6 +1,6 @@
 using System.Security.Claims;
 
-namespace WebApplication7.Middleware;
+namespace Appointments.Middleware;
 
 public class TenantContextMiddleware
 {

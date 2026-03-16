@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="WebApplication7.Tests/Appointments.Tests.csproj" />
+  <Project Path="WebApplication7/Appointments.csproj" />
+</Solution>

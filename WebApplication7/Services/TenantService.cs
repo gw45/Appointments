@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using WebApplication7.Data;
-using WebApplication7.Models;
+using Appointments.Data;
+using Appointments.Models;
 
-namespace WebApplication7.Services;
+namespace Appointments.Services;
 
 public interface ITenantService
 {

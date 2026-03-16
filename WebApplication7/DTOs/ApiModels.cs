@@ -1,4 +1,4 @@
-namespace WebApplication7.DTOs;
+namespace Appointments.DTOs;
 
 public class LoginRequest
 {

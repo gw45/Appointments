@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using WebApplication7.Data;
+using Appointments.Data;
 
-namespace WebApplication7.Services;
+namespace Appointments.Services;
 
 public interface ITenantDbContextFactory
 {

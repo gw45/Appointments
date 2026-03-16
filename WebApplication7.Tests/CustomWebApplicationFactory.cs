@@ -2,9 +2,9 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using WebApplication7.Data;
+using Appointments.Data;
 
-namespace WebApplication7.Tests;
+namespace Appointments.Tests;
 
 public class CustomWebApplicationFactory : WebApplicationFactory<Program>
 {

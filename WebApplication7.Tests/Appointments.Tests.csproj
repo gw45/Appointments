@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\WebApplication7\WebApplication7.csproj" />
+    <ProjectReference Include="..\WebApplication7\Appointments.csproj" />
   </ItemGroup>
 
 </Project>

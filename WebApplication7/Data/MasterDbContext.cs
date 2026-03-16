@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using WebApplication7.Models;
+using Appointments.Models;
 
-namespace WebApplication7.Data;
+namespace Appointments.Data;
 
 /// <summary>
 /// Master database context - stores tenant information and system-level users

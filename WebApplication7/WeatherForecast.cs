@@ -1,4 +1,4 @@
-namespace WebApplication7
+namespace Appointments
 {
 	public class WeatherForecast
 	{

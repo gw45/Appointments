@@ -1,10 +1,10 @@
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
-using WebApplication7.DTOs;
+using Appointments.DTOs;
 using Xunit;
 
-namespace WebApplication7.Tests;
+namespace Appointments.Tests;
 
 [Collection("Sequential")]
 public class UserManagementTests : IClassFixture<CustomWebApplicationFactory>, IAsyncLifetime
